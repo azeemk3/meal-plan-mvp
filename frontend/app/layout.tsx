@@ -12,7 +12,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className="antialiased text-slate-900 bg-slate-50">
         <ThemeProvider
           attribute="class"
@@ -29,6 +29,7 @@ export default function RootLayout({
     </html>
   );
 }
+
 
 
 
