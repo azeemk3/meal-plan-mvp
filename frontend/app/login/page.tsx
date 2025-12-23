@@ -9,8 +9,14 @@ import { motion } from 'framer-motion';
 export default function LoginPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const { login } = useApp();
+  const { login, user, isLoaded } = useApp();
   const router = useRouter();
+
+  React.useEffect(() => {
+    if (isLoaded && user) {
+      router.push('/');
+    }
+  }, [user, isLoaded, router]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -70,3 +76,4 @@ export default function LoginPage() {
     </div>
   );
 }
+

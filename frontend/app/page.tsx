@@ -10,13 +10,23 @@ import { RotateCcw, Plus } from 'lucide-react';
 import Link from 'next/link';
 
 export default function Dashboard() {
-  const { user, getActivePlan, resetWeek } = useApp();
+  const { user, getActivePlan, resetWeek, isLoaded } = useApp();
   const router = useRouter();
   const activePlan = getActivePlan();
 
   React.useEffect(() => {
-    if (!user) router.push('/login');
-  }, [user, router]);
+    if (isLoaded && !user) {
+      router.push('/login');
+    }
+  }, [user, isLoaded, router]);
+
+  if (!isLoaded) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600"></div>
+      </div>
+    );
+  }
 
   if (!user) return null;
 
@@ -75,3 +85,4 @@ export default function Dashboard() {
     </div>
   );
 }
+

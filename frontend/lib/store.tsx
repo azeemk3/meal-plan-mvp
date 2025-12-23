@@ -35,6 +35,7 @@ interface AppState {
 }
 
 interface AppContextType extends AppState {
+  isLoaded: boolean;
   login: (name: string, email: string) => void;
   logout: () => void;
   selectPlan: (planId: string) => void;
@@ -213,6 +214,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   return (
     <AppContext.Provider value={{
       ...state,
+      isLoaded,
       login,
       logout,
       selectPlan,
@@ -235,3 +237,4 @@ export const useApp = () => {
   }
   return context;
 };
+
