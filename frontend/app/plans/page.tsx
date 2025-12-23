@@ -8,13 +8,23 @@ import Navbar from '../../components/Navbar';
 import { useRouter } from 'next/navigation';
 
 export default function PlansPage() {
-  const { activePlanId, selectPlan, user } = useApp();
+  const { activePlanId, selectPlan, user, isLoaded } = useApp();
   const router = useRouter();
 
   // Redirect if not logged in
   React.useEffect(() => {
-    if (!user) router.push('/login');
-  }, [user, router]);
+    if (isLoaded && !user) {
+      router.push('/login');
+    }
+  }, [user, isLoaded, router]);
+
+  if (!isLoaded) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600"></div>
+      </div>
+    );
+  }
 
   if (!user) return null;
 
@@ -43,3 +53,4 @@ export default function PlansPage() {
     </div>
   );
 }
+

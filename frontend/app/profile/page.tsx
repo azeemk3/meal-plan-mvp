@@ -9,12 +9,22 @@ import { User as UserIcon, LogOut, Trash2 } from 'lucide-react';
 import WeeklySummary from '../../components/WeeklySummary';
 
 export default function ProfilePage() {
-  const { user, logout, activePlanId, getActivePlan } = useApp();
+  const { user, logout, activePlanId, getActivePlan, isLoaded } = useApp();
   const router = useRouter();
 
   React.useEffect(() => {
-    if (!user) router.push('/login');
-  }, [user, router]);
+    if (isLoaded && !user) {
+      router.push('/login');
+    }
+  }, [user, isLoaded, router]);
+
+  if (!isLoaded) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600"></div>
+      </div>
+    );
+  }
 
   if (!user) return null;
 
@@ -59,3 +69,4 @@ export default function ProfilePage() {
     </div>
   );
 }
+
