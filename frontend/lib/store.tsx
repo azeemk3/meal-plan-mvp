@@ -80,7 +80,11 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   // Save to LocalStorage
   useEffect(() => {
     if (isLoaded) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error("Failed to save state", e);
+      }
     }
   }, [state, isLoaded]);
 
@@ -237,4 +241,5 @@ export const useApp = () => {
   }
   return context;
 };
+
 
