@@ -1,0 +1,27 @@
+'use client';
+
+import Button from '../components/ui/Button';
+
+export default function GlobalError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  return (
+    <html>
+      <body className="min-h-screen flex flex-col items-center justify-center bg-slate-50 p-4">
+        <div className="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full text-center border border-slate-100">
+          <h2 className="text-2xl font-bold text-red-600 mb-4">Critical Error</h2>
+          <p className="text-slate-600 mb-6 bg-slate-50 p-4 rounded-lg font-mono text-sm text-left overflow-auto max-h-40">
+            {error.message || "A critical error occurred."}
+          </p>
+          <Button onClick={() => reset()}>
+            Try again
+          </Button>
+        </div>
+      </body>
+    </html>
+  );
+}
