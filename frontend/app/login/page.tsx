@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import { useApp } from '../lib/store';
 import { useRouter } from 'next/navigation';
 import Button from '../components/ui/Button';
-import { motion } from 'framer-motion';
 
 export default function LoginPage() {
   const [name, setName] = useState('');
@@ -33,10 +32,8 @@ export default function LoginPage() {
         <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-teal-500/20 rounded-full blur-[100px]" />
       </div>
 
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md bg-white/10 backdrop-blur-xl border border-white/20 p-8 rounded-3xl shadow-2xl relative z-10"
+      <div 
+        className="w-full max-w-md bg-white/10 backdrop-blur-xl border border-white/20 p-8 rounded-3xl shadow-2xl relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-700"
       >
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-teal-200 mb-2">
@@ -72,8 +69,9 @@ export default function LoginPage() {
             Get Started
           </Button>
         </form>
-      </motion.div>
+      </div>
     </div>
   );
 }
+
 

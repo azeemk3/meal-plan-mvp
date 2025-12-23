@@ -3,7 +3,8 @@
 import React from 'react';
 import { AppProvider } from '../lib/store';
 import './globals.css';
-import { Toaster } from 'react-hot-toast';
+import { ThemeProvider } from '../components/theme-provider';
+import { Toaster } from '../components/ui/sonner';
 
 export default function RootLayout({
   children,
@@ -13,12 +14,21 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased text-slate-900 bg-slate-50">
-        <AppProvider>
-          {children}
-          <Toaster position="bottom-right" />
-        </AppProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <AppProvider>
+            {children}
+            <Toaster position="bottom-right" />
+          </AppProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
 }
+
+
 
